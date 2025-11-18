@@ -1,0 +1,5 @@
+Here we are going to put projects and skills and logs and anything else that our agents are going to need to be effective. This is like the user home directory. And for now, this will be unstructured data. Eventually, we may standardize some of it when the agents want more structured data. But what I need to do now is work for client number two. Directories ~/code/tiara and ~/code/tealdragon. I want to get the project of theirs to the next milestone, and while doing that, build out our software forge process, which is the idea of we're taking a spec from a user and turning it into software in a completely automated fashion. Our codebase ~/code/mael has the agent code we'll be using to interact with this codebase. Check its ~/code/mael/daemons/ folder, that's probably where the agent reading this is running from.
+
+Agent, I want you to figure out some appropriate way of logging your thoughts and interactions in this folder and then document it so future agents can do things the same way. Use this as your scratchpad.
+
+Note that this ~/.openagents dir is also a git repo so you should commit your changes and push
