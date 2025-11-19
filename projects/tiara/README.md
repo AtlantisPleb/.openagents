@@ -5,6 +5,7 @@ We are implementing the phase two spec.
 Note:
 - Adena is CEO and project owner
 - Joe is project manager
+- Chris is developer and agent wrangler (writing this and commanding the AI agents)
 
 Repos:
 - /Users/christopherdavid/code/tealdragon - Planning docs
