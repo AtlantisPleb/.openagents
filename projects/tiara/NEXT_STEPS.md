@@ -30,7 +30,7 @@ Sources reviewed:
 
 3) Provider Family & Invite Flow (UI + backend)
    - Screens: Provider Families list, Family create, Family detail with Invite Parent A/B.
-   - Invites: single-use tokens, expiry (7 days), optional Dyad Code; email via Postmark/SendGrid.
+   - Invites: single-use tokens, expiry (7 days), optional Dyad Code; email via Resend.
 
 4) Assessment Item Banks & Wizard Shell
    - Define 5 sub-assessment item banks (6 items each, reverse flags, version 1).
@@ -59,7 +59,7 @@ Acceptance:
 Milestone 2 — Provider Flows & Invites (2–3 days)
 - Routes + Controllers:
   - Provider Families index/create/show.
-  - Invite creation -> email with magic link token.
+  - Invite creation -> email with magic link token (Resend).
   - Invite accept -> account creation or link existing user; enforce single-use + expiry + dyad constraints.
 - UI (Inertia/React):
   - Families list + create form; Family detail with status of Parents and Check-ins.
@@ -102,7 +102,7 @@ Acceptance:
 - Provider triggers a Check-in; parents complete; dashboard updates with last results and status.
 
 Milestone 7 — Security & Audit (2–3 days)
-- MFA (email, optional SMS via Twilio Verify), audit logs, field encryption for invites PII.
+- MFA (email-only for MVP; SMS out of scope), audit logs, field encryption for invites PII.
 - Row-level scoping across controllers; add policy tests.
 
 Acceptance:
@@ -111,7 +111,7 @@ Acceptance:
 ## Proposed PR Breakdown
 1. feat(db): families/children/parents/invites/check_ins + assessments context
 2. feat(authz): policies + middleware for family scoping
-3. feat(provider): families UI + invite flow (email integration)
+3. feat(provider): families UI + invite flow (Resend email integration)
 4. feat(content): item banks (v1) + import tasks
 5. feat(parent): 5-step assessment wizard + autosave
 6. feat(scoring): TriadScoringService + unit tests
@@ -120,18 +120,19 @@ Acceptance:
 9. feat(security): MFA, audit logs, encryption
 
 ## Key Decisions Needed (PM/Owner)
-- Email provider: Postmark vs SendGrid (for invites and reminders).
-- MFA scope in MVP: email-only vs email+SMS; Twilio Verify budget.
+- Transactional email: Resend (decided per Nov 7 email).
+- MFA scope: email-only for MVP (decided; SMS deferred).
 - Check-ins: manual send only or minimal cadence/reminders now?
 - Multi-child: start with single active child per family or full multi-child from day one?
 - Data migration: link any existing user-centric assessments into new family model or treat as historical only?
-- Summary copy: deterministic only vs allow optional LLM enrichment behind feature flag.
+- Summary copy: deterministic only for MVP; LLM enrichment deferred.
 
 ## Implementation Notes
 - Keep assessment item banks versioned; persist version per assessment.
 - Server-side scoring endpoint for integrity; FE renders only.
 - Use AGENTS.md commands and Dusk selectors (`dusk="..."`) in new UI.
 - Storybook: ensure new components documented; keep Pages deployment up to date.
+- Resend: add `RESEND_API_KEY` env var; encapsulate email sending behind a simple mailer service to allow future provider swap.
 
 ## Acceptance Checklist (mapped to spec)
 - Families + invites + dyad code (spec §3) → done
@@ -147,4 +148,3 @@ Acceptance:
 - Specs: /Users/christopherdavid/code/tealdragon/phase2/spec.md
 - Gap Plan: /Users/christopherdavid/code/tealdragon/phase2/phase2-gap-analysis-and-plan.md
 - Figma notes: /Users/christopherdavid/.openagents/projects/tiara/figma-joe-convo.md
-
